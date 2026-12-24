@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Kylia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-sage"></div>
+    <div class="orb orb-lavender"></div>
+    <div class="orb orb-gold"></div>
+    <div id="snow-layer" class="snow-layer"></div>
+  </div>
+
+  <div id="kiss-layer" class="kiss-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- 1. INTRO / WELCOME SCREEN -->
+    <section id="screen-intro" class="screen is-active" aria-label="Welcome letter">
+      <article class="card letter-card">
+        <div class="ornament-row">
+          <span class="pine-dot"></span>
+          <span class="eyebrow">A Quiet Winter Note</span>
+          <span class="pine-dot"></span>
+        </div>
+
+        <h1 class="display-title">Merry Christmas, Kylia — in your own quiet orbit.</h1>
+
+        <div class="letter-body">
+          <p>
+            It’s completely okay that you haven’t sent snaps or texts for weeks. I respect your space,
+            your nervous system, and your universe—no pressure to reply, no guilt waiting on the other
+            side of this screen. Studying psychology means you spend so much energy understanding
+            everyone else’s minds, yet you carry a rare, quiet grace that never needs to be loud to
+            be unforgettable. When your surroundings feel heavy or your dad’s words come out harsh,
+            please remember his sharpness is a reflection of his limits, not your worth. You are
+            allowed to rest, breathe, set boundaries, and still grow into everything you dream of.
+          </p>
+          <p class="holiday-blessing">
+            This Christmas, I’m wishing you unhurried stillness, soft mornings, steady mental peace,
+            and warmth that asks nothing of you.
+          </p>
+        </div>
+
+        <div class="actions-center">
+          <button type="button" class="btn btn-primary" data-go="hub">
+            Enter when you’re ready
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. TWO-GIFT HUB -->
+    <section id="screen-hub" class="screen" aria-label="Two quiet gifts">
+      <div class="section-header">
+        <p class="eyebrow">No Rush · No Expectations</p>
+        <h2 class="display-title">Two quiet gifts for you, Kylia</h2>
+        <p class="subtitle">
+          Both gifts are optional and open at your own pace. Take your time.
+        </p>
+      </div>
+
+      <div class="gift-grid">
+        <button id="gift-card-1" type="button" class="gift-box is-glowing" data-open-gate="1">
+          <span class="gift-ribbon-v" aria-hidden="true"></span>
+          <span class="gift-ribbon-h" aria-hidden="true"></span>
+          <span class="gift-badge" id="badge-1">Open first</span>
+          <span class="gift-title">GIFT 1</span>
+          <span class="gift-desc">Three quiet frames &amp; gentle words</span>
+        </button>
+
+        <button id="gift-card-2" type="button" class="gift-box" data-open-gate="2">
+          <span class="gift-ribbon-v" aria-hidden="true"></span>
+          <span class="gift-ribbon-h" aria-hidden="true"></span>
+          <span class="gift-badge" id="badge-2">Waiting softly</span>
+          <span class="gift-title">GIFT 2</span>
+          <span class="gift-desc">Vinyl sanctuary &amp; grounding audio</span>
+        </button>
+      </div>
+
+      <div class="closing-strip card">
+        <div class="closing-copy">
+          <p class="closing-heading">Whenever you’re ready to close the tab…</p>
+          <p class="closing-sub">
+            Wishing you and your peace a gentle Christmas. No pressure, always in your corner.
+          </p>
+        </div>
+
+        <button id="snap-kiss-btn" type="button" class="snap-btn" aria-label="Come to daddy on Snapchat baby">
+          <span id="boy-origin" class="boy-avatar" aria-hidden="true">
+            <svg viewBox="0 0 80 80" class="boy-svg">
+              <circle cx="40" cy="44" r="24" fill="#f3d5c3" />
+              <path d="M18 38 C20 18, 60 16, 62 38 C56 30, 24 30, 18 38 Z" fill="#2f4238" />
+              <path d="M22 26 L44 10 L62 25 Z" fill="#b85d53" />
+              <circle cx="62" cy="25" r="5" fill="#f4f6f2" />
+              <circle cx="32" cy="45" r="2.6" fill="#2f4238" />
+              <circle cx="48" cy="45" r="2.6" fill="#2f4238" />
+              <ellipse id="boy-mouth" cx="40" cy="54" rx="5.5" ry="4" fill="#9e4747" />
+            </svg>
+          </span>
+          <span class="snap-label">Come to daddy on Snapchat baby</span>
+        </button>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-ghost" data-go="intro">Back to letter</button>
+      </div>
+    </section>
+
+    <!-- QUESTION GATE MODAL / OVERLAY -->
+    <div id="gate-overlay" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-question">
+      <div class="card gate-card">
+        <button id="gate-close" type="button" class="gate-close" aria-label="Close question">✕</button>
+        <p class="eyebrow" id="gate-eyebrow">Quiet Unlock</p>
+        <h3 id="gate-question" class="gate-title"></h3>
+
+        <form id="gate-form" class="gate-form">
+          <input
+            id="gate-input"
+            type="text"
+            class="gate-input"
+            placeholder="Type your answer softly…"
+            autocomplete="off"
+          />
+          <div class="gate-actions">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" id="gate-skip" class="btn-link">Skip / keep private</button>
+          </div>
+        </form>
+        <p id="gate-feedback" class="gate-feedback" role="status"></p>
+      </div>
+    </div>
+
+    <!-- 3. GIFT 1: 3-PHOTO COMPLIMENT GALLERY -->
+    <section id="screen-gift-1" class="screen" aria-label="Gift 1 Gallery">
+      <div class="section-header">
+        <p class="eyebrow">Gift 1 · Unwrapped</p>
+        <h2 class="display-title">Three quiet frames of you</h2>
+        <p id="answer-note-1" class="subtitle subtle-note"></p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="photo-card card">
+          <div class="photo-frame">
+            <img
+              src="kylia-1.jpg"
+              alt="Kylia portrait showing natural cuteness"
+              onerror="handleMediaFallback(this, 'Kylia · Frame 01 (kylia-1.jpg)')"
+            />
+          </div>
+          <figcaption>
+            <span class="tag">Cuteness</span>
+            <p>
+              Even in the smallest, unposed frames, your cuteness feels effortless—the kind that
+              makes a heavy day soften.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card card">
+          <div class="photo-frame">
+            <img
+              src="kylia-2.jpg"
+              alt="Kylia portrait showing quiet calmness"
+              onerror="handleMediaFallback(this, 'Kylia · Frame 02 (kylia-2.jpg)')"
+            />
+          </div>
+          <figcaption>
+            <span class="tag">Calmness</span>
+            <p>
+              There’s a rare stillness around you; even when the world is loud, your calm feels like
+              a deep breath.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card card">
+          <div class="photo-frame">
+            <img
+              src="kylia-3.jpg"
+              alt="Kylia portrait showing effortless perfection"
+              onerror="handleMediaFallback(this, 'Kylia · Frame 03 (kylia-3.jpg)')"
+            />
+          </div>
+          <figcaption>
+            <span class="tag">Perfection</span>
+            <p>
+              Not loud, not performative—just genuinely yourself, and that quiet completeness is
+              what makes you unforgettable.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-primary" data-back-gift="1">Back to Gifts</button>
+      </div>
+    </section>
+
+    <!-- 4. GIFT 2: VINYL / MUSIC PLAYER SANCTUARY -->
+    <section id="screen-gift-2" class="screen" aria-label="Gift 2 Music Sanctuary">
+      <div class="section-header">
+        <p class="eyebrow">Gift 2 · Unwrapped</p>
+        <h2 class="display-title">Your quiet listening room</h2>
+        <p id="answer-note-2" class="subtitle subtle-note"></p>
+      </div>
+
+      <div class="card player-layout">
+        <div class="vinyl-wrap">
+          <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-label">
+              <span>KYLIA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <p class="eyebrow">Now Playing</p>
+          <h3 class="track-title">Midnight Orbit (kylia-song.mp3)</h3>
+          <p class="track-sub">Soft volume · Headphones optional</p>
+
+          <audio id="kylia-audio" src="kylia-song.mp3" preload="metadata"></audio>
+
+          <div class="transport-row">
+            <button id="play-toggle" type="button" class="btn btn-primary">Play</button>
+            <span id="time-display" class="time-display">0:00 / 0:00</span>
+          </div>
+
+          <label class="slider-group">
+            <span>Seek</span>
+            <input id="seek-slider" type="range" min="0" max="100" value="0" step="0.1" />
+          </label>
+
+          <label class="slider-group">
+            <span>Volume</span>
+            <input id="volume-slider" type="range" min="0" max="1" value="0.7" step="0.01" />
+          </label>
+
+          <p id="audio-status" class="audio-status"></p>
+        </div>
+      </div>
+
+      <div class="card reflection-card">
+        <p class="reflection-text">
+          <strong>A small grounding note for your mind:</strong> Thoughts are visitors, not
+          verdicts. You don’t have to solve your whole future tonight, and you don’t have to carry
+          anyone else’s storms to prove you’re lovable.
+        </p>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-primary" data-back-gift="2">Back to Gifts</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
